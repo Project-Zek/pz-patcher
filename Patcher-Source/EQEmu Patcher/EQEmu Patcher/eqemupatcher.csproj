@@ -48,7 +48,7 @@
     <PATCHER_URL>https://github.com/Project-Zek/eqemupatcher/releases/latest/download/</PATCHER_URL>
     <FILE_NAME>Project-Zek-Patcher</FILE_NAME>
     <CLIENT_DISPLAY_NAME>TAKP</CLIENT_DISPLAY_NAME>
-    <VERSION>1.0.19.0</VERSION>
+    <VERSION>1.0.21.0</VERSION>
     <KNOWN_HASHES>bbf3b339c65dc494f5f9b6a5648ba098</KNOWN_HASHES>
     <KNOWN_HASH_VERSION>TAKP</KNOWN_HASH_VERSION>
   </PropertyGroup>
@@ -67,7 +67,7 @@
     <PATCHER_URL>https://github.com/Project-Zek/eqemupatcher/releases/latest/download/</PATCHER_URL>
     <FILE_NAME>Project-Zek-Patcher</FILE_NAME>
     <CLIENT_DISPLAY_NAME>TAKP</CLIENT_DISPLAY_NAME>
-    <VERSION>1.0.19.0</VERSION>
+    <VERSION>1.0.21.0</VERSION>
     <KNOWN_HASHES>B86646F1A48990A9355644B6E146E70C</KNOWN_HASHES>
     <KNOWN_HASH_VERSION>TAKP</KNOWN_HASH_VERSION>
   </PropertyGroup>
@@ -123,6 +123,9 @@
     <EmbeddedResource Include="ClassicFix\ClassicFix-Defender.ps1"><LogicalName>ProjectZek.DefenderHelper</LogicalName></EmbeddedResource>
     <Compile Include="PatchTransaction.cs" />
     <Compile Include="PatcherLaunchOptions.cs" />
+    <Compile Include="GraphicsPreset.cs" />
+    <Compile Include="GraphicsDisplayForm.cs" />
+    <Compile Include="ClientFixesForm.cs" />
     <Compile Include="ClientDisplayName.cs" />
     <Compile Include="KnownClientHashes.cs" />
     <Compile Include="KnownClientVersion.cs" />

@@ -18,6 +18,7 @@ namespace EQEmu_Patcher
         public VersionTypes ClientVersion { get; set; }
         public string LastPatchedVersion { get; set; }
         public string GraphicsMode { get; set; }
+        public string QualityPreset { get; set; }
         public string FrameLimit { get; set; }
         public string DisplayResolution { get; set; }
 

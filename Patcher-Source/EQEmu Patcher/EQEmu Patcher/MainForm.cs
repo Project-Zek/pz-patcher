@@ -104,7 +104,7 @@ namespace EQEmu_Patcher
             }
             buildClientVersions();
             IniLibrary.Load();
-            LoadLaunchOptions();
+            graphicsDisplay.LoadOptions();
             detectClientVersion();
             isAutoPlay = (IniLibrary.instance.AutoPlay.ToLower() == "true");
             isAutoPatch = (IniLibrary.instance.AutoPatch.ToLower() == "true");
@@ -181,9 +181,16 @@ namespace EQEmu_Patcher
             }));
 
             if (OfflineReview) {
-                ReadManifest();isAutoPlay=false;isAutoPatch=false;
+                bool hasReviewManifest = File.Exists(Path.Combine(Client.Root, "filelist-review.yml"));
+                if (hasReviewManifest) ReadManifest();
+                btnStart.Enabled = hasReviewManifest;
+                isAutoPlay=false;isAutoPatch=false;
+                chkAutoPatch.Checked=chkAutoPlay.Checked=false;
                 btnCheck.Enabled=false;chkAutoPatch.Enabled=false;chkAutoPlay.Enabled=false;
-                StatusLibrary.Log("Downloads are disabled for this local build. Play verifies the prepared local manifest.");
+                Text = "Project Zek Patcher - Offline setup";
+                StatusLibrary.Log(hasReviewManifest
+                    ? "Offline mode. Play verifies the prepared local manifest."
+                    : "Offline setup. Open Graphics & display to apply a preset.");
                 isLoading=false;cts.Cancel();return;
             }
             if(String.IsNullOrEmpty(filelistUrl)) {
@@ -379,16 +386,7 @@ namespace EQEmu_Patcher
             if (isLoading || isPatching) return;
             try {
                 VerifyManifestBeforePlay();
-                string frames=frameModes[frameChoice.SelectedIndex];
-                SaveLaunchOptions();
-                var resolution=(ProjectZekDisplay.ResolutionChoice)resolutionChoice.SelectedItem;
-                int? width=resolution.Width,height=resolution.Height;
-                if(resolution.Value=="desktop") {
-                    var desktop=new ProjectZekDisplay.WindowsDisplayApi().Current(displayDevice);
-                    width=(int)desktop.Width;height=(int)desktop.Height;
-                }
-                Client.Launch(rendererModes[graphicsChoice.SelectedIndex],frames=="keep"?(int?)null:Int32.Parse(frames),
-                    width,height,displayDevice);
+                graphicsDisplay.LaunchClient();
                 this.Close();
             } catch (Exception error) { MessageBox.Show(this,error.Message,"Project Zek"); }
         }
@@ -429,7 +427,7 @@ namespace EQEmu_Patcher
             try { Client.Idle(); }
             catch(Exception error) { MessageBox.Show(this,error.Message,"Project Zek"); return; }
             cts=new CancellationTokenSource(); isPatching=true;
-            btnStart.Enabled=graphicsChoice.Enabled=frameChoice.Enabled=displayRepair.Enabled=runtimeInstall.Enabled=classicFixes.Enabled=false;
+            btnStart.Enabled=settingsBar.Enabled=false;
             StatusLibrary.SetPatchState(true); bool completed=false;
             try {
                 StatusLibrary.Log("Checking the latest server file list...");
@@ -447,7 +445,7 @@ namespace EQEmu_Patcher
             catch(Exception error) {StatusLibrary.Log("Update failed: "+error.Message);}
             finally {
                 isPatching=false;StatusLibrary.SetPatchState(false);
-                btnStart.Enabled=graphicsChoice.Enabled=frameChoice.Enabled=displayRepair.Enabled=runtimeInstall.Enabled=classicFixes.Enabled=true;
+                btnStart.Enabled=settingsBar.Enabled=true;
                 cts.Dispose();
             }
             if(completed&&isAutoPlay)PlayGame();

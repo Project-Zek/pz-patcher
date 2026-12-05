@@ -29,19 +29,46 @@ class PatcherFormTests {
                 Check((bool)select.Invoke(null,new object[]{new string[0]})==!online,"Incorrect default mode");
                 Check((bool)select.Invoke(null,new object[]{new[]{"--offline"}}),"Explicit offline mode rejected");
             });
-            Test("compiled patcher form has graphics, frame-limit, resolution and repair controls",()=>{
-                var combos=form.Controls.OfType<ComboBox>().ToArray();Check(combos.Length==3,"Missing options");
-                Check(combos.Any(x=>x.Items.Count==4)&&combos.Any(x=>x.Items.Count==7),"Wrong option counts");
-                Check(type.GetField("refreshChoice",BindingFlags.NonPublic|BindingFlags.Instance)==null,"Obsolete refresh control retained");
+            Test("main window exposes Graphics & display, Classic fixes and Client fixes at both window sizes",()=>{
+                var pages=new[]{"graphicsDisplay","classicFixes","clientFixes"}.Select(name=>form.Controls.Find(name,true).Single()).ToArray();
+                var settings=form.Controls.Find("settingsBar",false).Single();
+                var display=(Form)type.GetField("graphicsDisplay",BindingFlags.NonPublic|BindingFlags.Instance).GetValue(form);
+                var combos=display.Controls.OfType<ComboBox>().ToArray();Check(combos.Length==4,"Missing graphics options");
+                Check(display.Controls.Find("qualityChoice",true).Length==1 && display.Controls.Find("applyQuality",true).Length==1,"Missing graphics preset controls");
+                Check(combos.Single(c=>c.Name=="frameChoice").Items.Count==7,"Frame limit options changed");
+                Check(display.GetType().GetField("refreshChoice",BindingFlags.NonPublic|BindingFlags.Instance)==null,"Obsolete refresh control retained");
                 Check(client.GetMethod("LaunchWithRefresh",BindingFlags.NonPublic|BindingFlags.Static)==null,"Obsolete monitor-switch launch retained");
-                var play=form.Controls.Find("btnStart",true)[0];
-                Check(combos.All(x=>!x.Bounds.IntersectsWith(play.Bounds)),"Options overlap Play");
-                var log=form.Controls.Find("txtList",true)[0];Check(combos.All(x=>!x.Bounds.IntersectsWith(log.Bounds)),"Options overlap log");
-                Check(combos.All(x=>form.Controls.OfType<CheckBox>().All(c=>!x.Bounds.IntersectsWith(c.Bounds))),"Options overlap automatic launch controls");
+                var size=form.ClientSize;
+                foreach(int height in new[]{620,480}) {
+                    form.ClientSize=new Size(640,height);form.PerformLayout();settings.PerformLayout();
+                    Check(pages.All(p=>settings.ClientRectangle.Contains(p.Bounds)),"Navigation outside action row");
+                    Check(pages.All(p=>pages.All(q=>q==p||!p.Bounds.IntersectsWith(q.Bounds))),"Navigation buttons overlap");
+                    Check(form.Controls.Cast<Control>().Where(c=>c!=settings).All(c=>!c.Bounds.IntersectsWith(settings.Bounds)),"Navigation overlaps another control");
+                }
+                form.ClientSize=size;
             });
             Test("compiled review verifies its separate MD5 manifest despite an old online cache",()=>Verify(form));
             string cache=Path.Combine(args[1],"filelist.yml"),local=Path.Combine(args[1],"filelist-review.yml");
             string oldCache=File.ReadAllText(cache),current=File.ReadAllText(local);
+            Test("Play permits missing, customized and retired UI files while still requiring the game runtime",()=>{
+                var testFolder=Directory.CreateDirectory(Path.Combine(args[1],"uifiles","test-"+Guid.NewGuid().ToString("N")));
+                string path=Path.Combine(testFolder.FullName,"EQUI_Test.xml");
+                string relative="UIFILES/"+testFolder.Name+"/EQUI_Test.xml";
+                string manifest="version: test\ndownloadprefix: https://example.invalid/\ndownloads:\n";
+                foreach(string name in new[]{"Zeal.asi","eqgame.dll"}) {
+                    var data=File.ReadAllBytes(Path.Combine(args[1],name));
+                    using(var md5=MD5.Create())
+                        manifest+="- name: "+name+"\n  size: "+data.Length+"\n  md5: "+BitConverter.ToString(md5.ComputeHash(data)).Replace("-","").ToLowerInvariant()+"\n";
+                }
+                try {
+                    string ui="- name: "+relative+"\n  size: 12\n  md5: 0123456789abcdef0123456789abcdef\n";
+                    File.WriteAllText(local,manifest+ui); Verify(form);
+                    File.WriteAllText(path,"My custom skin"); Verify(form);
+                    File.WriteAllText(local,manifest+"deletes:\n"+ui); Verify(form);
+                    File.WriteAllText(local,manifest+ui.Replace(relative,"UIFILES/../outside")); Reject(form);
+                    File.WriteAllText(local,manifest+ui.Replace(relative,"required-runtime.dll")); Reject(form);
+                } finally {File.WriteAllText(local,current);File.Delete(path);testFolder.Delete();}
+            });
             Test("compiled online patcher rejects the old nested Zeal layout before using it",()=>{
                 try {
                     reviewMode.SetValue(null,false);bool rejected=false;

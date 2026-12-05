@@ -12,7 +12,7 @@ requests=[]
 class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         requests.append(self.path)
-        scenario,name=self.path.strip('/').split('/')
+        scenario,name=self.path.strip('/').split('/',1)
         if scenario=='missing' and name=='b.txt':self.send_error(404);return
         payload=b'NEW-A-123' if name=='a.txt' else b'NEW-B-456'
         if scenario=='badhash' and name=='b.txt':payload=b'BAD-B-456'

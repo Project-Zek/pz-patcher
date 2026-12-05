@@ -75,26 +75,36 @@ internal static partial class Client
     }
     static void SetIni(string file,string section,string key,string value,bool onlyMissing)
     {
-        string path=PathFor(file), old=ReadIni(path,section,key);
+        SetIniAt(PathFor(file), section, key, value, onlyMissing);
+    }
+    static void SetIniAt(string path,string section,string key,string value,bool onlyMissing=false)
+    {
+        string old=ReadIni(path,section,key);
         if((onlyMissing && old.Length!=0) || old.Equals(value,StringComparison.OrdinalIgnoreCase)) return;
-        if(!WritePrivateProfileString(section,key,value,path)) throw new IOException("Cannot save "+file+". Move the client to a folder you can write to.");
+        if(!WritePrivateProfileString(section,key,value,path)) throw new IOException("Cannot save "+Path.GetFileName(path)+". Move the client to a folder you can write to.");
     }
     internal static void Prepare(string renderer,bool repair)
     {
+        PrepareForLaunch(renderer, repair, null);
+    }
+    internal static void PrepareForLaunch(string renderer,bool repair,GraphicsPreset preset)
+    {
         Verify(); Idle();
         // Settings files can be user-modified; they are deliberately not hashed as package files.
-        Backup(PathFor("eqclient.ini")); Backup(PathFor("zeal.ini"));
+        Backup(PathFor("eqclient.ini"));
+        if (preset == null) Backup(PathFor("zeal.ini"));
         SetIni("eqclient.ini","Defaults","Sound","TRUE",false);
-        SetIni("eqclient.ini","Defaults","NewUI","TRUE",false);
         SetIni("eqclient.ini","EqwGeneral","FullScreenMode","FALSE",!repair);
         SetIni("eqclient.ini","EqwOffsets","LoginX","0",!repair);
         SetIni("eqclient.ini","EqwOffsets","LoginY","0",!repair);
         SetIni("eqclient.ini","VideoMode","BitsPerPixel","32",false);
         SetIni("eqclient.ini","VideoMode","Width","1024",!repair);
         SetIni("eqclient.ini","VideoMode","Height","768",!repair);
-        SetIni("zeal.ini","Zeal","FPS","60",true);
+        if (preset == null) SetIni("zeal.ini","Zeal","FPS","60",true);
         if(repair) SetIni("eqclient.ini","EqwGeneral","DebugLogLevel","2",false);
-        if(renderer!="keep") {
+        if (preset != null) {
+            WriteGraphicsPreset(renderer, preset);
+        } else if(renderer!="keep") {
             if(renderer!="d3d11" && renderer!="d3d12" && renderer!="d3d12-quality") throw new IOException("Choose a supported graphics mode.");
             string target=PathFor("dgVoodoo.conf");
             byte[] profile=EmbeddedBytes("ProjectZek.Graphics."+renderer);
@@ -118,12 +128,12 @@ internal static partial class Client
         if(!new[]{0,60,120,144,240,300}.Contains(fps)) throw new IOException("Choose a supported frame limit.");
         Verify(); Idle(); Backup(PathFor("zeal.ini")); SetIni("zeal.ini","Zeal","FPS",fps.ToString(),false);
     }
-    internal static void Launch(string renderer,int? fps=null,int? width=null,int? height=null,string displayDevice=null) {
+    internal static void Launch(string renderer,int? fps=null,int? width=null,int? height=null,string displayDevice=null,GraphicsPreset preset=null) {
         ValidateDisplay(width,height,displayDevice);
-        Prepare(renderer,false);
+        PrepareForLaunch(renderer,false,preset);
         if(fps.HasValue) SelectFps(fps.Value);
         ApplyResolution(width,height);
-        if(!HasRuntime()) throw new IOException("Install the Microsoft runtime with the button below, then press Play again.");
+        if(!HasRuntime()) throw new IOException("Open Client fixes and install the Microsoft runtime (x86), then press Play again.");
         var start=new StartupInfo(); start.cb=Marshal.SizeOf(start); start.flags=1; start.show=1;
         ProcessInfo info;
         // Explicit application path; short command line avoids the legacy client's path/argument parser.

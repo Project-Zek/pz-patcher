@@ -20,18 +20,17 @@ class DisplayOptionsTests {
     static ComboBox Combo(Form form,string name){return (ComboBox)formType.GetField(name,Instance).GetValue(form);}
     static object Item(ComboBox combo,string field,string value){return combo.Items.Cast<object>().First(x=>x.GetType().GetField(field).GetValue(x).ToString()==value);}
     static string Value(ComboBox combo,string field){return combo.SelectedItem.GetType().GetField(field).GetValue(combo.SelectedItem).ToString();}
-    static void Load(Form form){Call(formType,"LoadLaunchOptions",form);}
+    static void Load(Form form){Call(formType,"LoadOptions",form);}
     static string Read(string path,string section,string key){return (string)Call(client,"ReadIni",null,path,section,key);}
     static void Layout(Form form){
         Check(form.Controls.Cast<Control>().All(c=>form.ClientRectangle.Contains(c.Bounds)),"Control outside client area");
         var combos=form.Controls.OfType<ComboBox>().ToArray();
-        var image=form.Controls.OfType<PictureBox>().Single();
-        Check(combos.All(c=>!image.Bounds.IntersectsWith(c.Bounds)),"Logo overlaps display controls");
+        Check(combos.Length==4,"Missing quality, renderer, resolution or frame selector");
         Check(combos.All(a=>combos.All(b=>a==b||!a.Bounds.IntersectsWith(b.Bounds))),"Display controls overlap");
         foreach(var combo in combos)Check(form.Controls.OfType<Button>().All(b=>!combo.Bounds.IntersectsWith(b.Bounds)),"Display control overlaps a button");
     }
     static void Render(Form form,string path){
-        form.Text="Project-Zek-Patcher";form.CreateControl();
+        form.CreateControl();
         using(var bitmap=new Bitmap(form.Width,form.Height)){
             form.DrawToBitmap(bitmap,new Rectangle(Point.Empty,form.Size));
             using(var graphics=Graphics.FromImage(bitmap)){
@@ -50,12 +49,12 @@ class DisplayOptionsTests {
     [STAThread] static int Main(string[] args){
         try{
             Application.EnableVisualStyles();assembly=Assembly.LoadFrom(args[0]);client=assembly.GetType("Client",true);
-            ini=assembly.GetType("EQEmu_Patcher.IniLibrary",true);formType=assembly.GetType("EQEmu_Patcher.MainForm",true);
-            client.GetField("Root",Static).SetValue(null,args[1]);formType.GetField("OfflineReview",Static).SetValue(null,true);
+            ini=assembly.GetType("EQEmu_Patcher.IniLibrary",true);formType=assembly.GetType("EQEmu_Patcher.GraphicsDisplayForm",true);
+            client.GetField("Root",Static).SetValue(null,args[1]);
             string yaml=Path.Combine(Path.GetDirectoryName(Application.ExecutablePath),"eqemupatcher.yml");
             File.WriteAllText(yaml,"autoPatch: false\nautoPlay: false\nclientVersion: Rain_Of_Fear\nlastPatchedVersion: retained\ngraphicsMode: d3d12\nframeLimit: 120\nrefreshRate: 120\n");
             Call(ini,"Load",null);
-            using(var form=(Form)Activator.CreateInstance(formType)){
+            using(var form=(Form)Activator.CreateInstance(formType,true)){
                 Test("old refresh settings load without resetting graphics or FPS",()=>{
                     Load(form);Check(Combo(form,"graphicsChoice").SelectedIndex==1&&Combo(form,"frameChoice").SelectedIndex==2,"Previous launch choices lost");
                     Check(Value(Combo(form,"resolutionChoice"),"Value")=="keep","Old settings changed monitor defaults");
@@ -68,8 +67,8 @@ class DisplayOptionsTests {
                 });
                 Test("graphics, FPS and resolution persist after saving and reopening",()=>{
                     Combo(form,"resolutionChoice").SelectedItem=Item(Combo(form,"resolutionChoice"),"Value","desktop");
-                    Call(formType,"SaveLaunchOptions",form);Call(ini,"Load",null);
-                    using(var reopened=(Form)Activator.CreateInstance(formType)){
+                    Call(ini,"Load",null);
+                    using(var reopened=(Form)Activator.CreateInstance(formType,true)){
                         Load(reopened);Check(Value(Combo(reopened,"resolutionChoice"),"Value")=="desktop","Display choice lost");
                         Check(Combo(reopened,"graphicsChoice").SelectedIndex==1&&Combo(reopened,"frameChoice").SelectedIndex==2,"Graphics/FPS choice lost");
                     }
@@ -81,8 +80,7 @@ class DisplayOptionsTests {
                     Load(form);Check(Value(Combo(form,"resolutionChoice"),"Value")=="keep","Unsupported choice selected");
                     Check(File.ReadAllText(yaml)==before,"Loading altered saved preference");
                 });
-                Test("normal window layout fits all three launch controls",()=>{form.ClientSize=new Size(640,680);Layout(form);Render(form,Path.Combine(args[2],"display-normal.png"));});
-                Test("compact window layout fits all three launch controls",()=>{form.ClientSize=new Size(640,526);Layout(form);Render(form,Path.Combine(args[2],"display-compact.png"));});
+                Test("graphics dialog fits all four selectors and action buttons",()=>{Layout(form);Render(form,Path.Combine(args[2],"display-normal.png"));});
             }
             string eq=Path.Combine(args[1],"eqclient.ini");string original=File.ReadAllText(eq);
             Test("keeping display settings makes no additional game INI change",()=>{

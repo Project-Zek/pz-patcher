@@ -84,11 +84,12 @@ class ManifestRefreshTests {
             RunPatch(form);
             Check(FileCount(form)==388,"actual Patch action replaces the old list with the current 388-file GitHub manifest");
             Check(Directory.GetFiles(Path.Combine(root,"uifiles/pz_ui"),"*",SearchOption.AllDirectories).Length==310,"actual Patch action downloads all 310 UI files including Extras");
-            Call(main,"VerifyManifestBeforePlay",form);Check(true,"downloaded UI and runtime pass actual Play manifest validation");
+            Call(main,"VerifyManifestBeforePlay",form);Check(true,"required runtime files pass actual Play validation");
             Check(File.ReadAllText(Path.Combine(root,"eqclient.ini"))=="PLAYER-SETTINGS-UNCHANGED"&&File.ReadAllText(Path.Combine(root,"zeal.ini"))=="ZEAL-SETTINGS-UNCHANGED","player settings retained");
             string optional=Path.Combine(root,"uifiles/pz_ui/Extras/HP_Number White (standard)/HP_Number White - No ExpPerHourBar/EQUI_PlayerWindow.xml");
-            File.Copy(Path.Combine(root,"old-filelist.txt"),Path.Combine(root,"filelist.yml"),true);
             File.WriteAllText(optional,"DAMAGED-UI-FILE");
+            Call(main,"VerifyManifestBeforePlay",form);Check(true,"customized UI is optional at Play");
+            File.Copy(Path.Combine(root,"old-filelist.txt"),Path.Combine(root,"filelist.yml"),true);
             RunPatch(form);
             Check(FileCount(form)==388&&File.ReadAllText(optional)!="DAMAGED-UI-FILE","second Patch refreshes a stale local list and repairs a deep optional UI file");
             Call(main,"VerifyManifestBeforePlay",form);Check(true,"repaired release passes Play validation");

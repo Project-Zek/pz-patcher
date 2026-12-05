@@ -31,8 +31,20 @@ class PatchTransactionTests {
             Check(Directory.GetFiles(Path.Combine(path,"LaunchSupport/patch-transactions"),"obsolete.txt",SearchOption.AllDirectories).Length==1,"Deleted file backup missing");
             Check(!File.Exists(new PatchTransaction(path).Marker),"Completion marker left behind");
         });
+        await Test("Patch updates published UI files and preserves a separately named custom skin",async()=> {
+            string path=ClientRoot("ui");var transaction=new PatchTransaction(path,true);
+            string published="uifiles/pz_ui/EQUI_Test.xml",custom="uifiles/personal/EQUI_Test.xml";
+            Directory.CreateDirectory(Path.GetDirectoryName(transaction.Resolve(published)));
+            Directory.CreateDirectory(Path.GetDirectoryName(transaction.Resolve(custom)));
+            File.WriteAllText(transaction.Resolve(published),"Old published UI");
+            File.WriteAllText(transaction.Resolve(custom),"My skin");
+            await transaction.ApplyAsync(new[]{new PatchFile(published,Hash(b),b.Length)},null,
+                new Uri(url+"/ui/"),CancellationToken.None,x=>{},x=>{});
+            Check(File.ReadAllText(transaction.Resolve(published))==Encoding.ASCII.GetString(b),"UI download missing");
+            Check(File.ReadAllText(transaction.Resolve(custom))=="My skin","Custom skin was modified");
+        });
         await Test("long download and backup paths preserve originals",async()=> {
-            string path=ClientRoot("long-path-"+new string('x',40));
+            string path=ClientRoot("long-path-"+new string('x',Math.Max(40,195-root.Length)));
             var transaction=new PatchTransaction(path,true);
             await transaction.ApplyAsync(Files(),null,new Uri(url+"/long/"),CancellationToken.None,x=>{},x=>{});
             Check(File.ReadAllBytes(transaction.Resolve("a.txt")).Length==a.Length,"Long download did not install");

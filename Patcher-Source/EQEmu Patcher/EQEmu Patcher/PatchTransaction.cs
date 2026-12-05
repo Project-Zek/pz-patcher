@@ -32,7 +32,7 @@ namespace EQEmu_Patcher
             if(Path.DirectorySeparatorChar!='\\' || full.Length<248)return full;
             return full.StartsWith(@"\\")?@"\\?\UNC\"+full.Substring(2):@"\\?\"+full;
         }
-        internal string Resolve(string relative) {
+        internal static string[] ValidateRelativePath(string relative) {
             if(String.IsNullOrWhiteSpace(relative) || Path.IsPathRooted(relative) || relative.IndexOfAny(new[]{':','\0','"','<','>','|','?','*'})>=0)
                 throw new IOException("Unsafe patch path: "+relative);
             var parts=relative.Replace('\\','/').Split('/');
@@ -41,6 +41,10 @@ namespace EQEmu_Patcher
                     System.Text.RegularExpressions.Regex.IsMatch(part,@"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)",System.Text.RegularExpressions.RegexOptions.IgnoreCase))
                     throw new IOException("Unsafe patch path: "+relative);
             }
+            return parts;
+        }
+        internal string Resolve(string relative) {
+            var parts=ValidateRelativePath(relative);
             string full=Path.GetFullPath(Path.Combine(root,Path.Combine(parts)));
             if(!full.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)) throw new IOException("Patch path leaves the client folder.");
             string cursor=root;

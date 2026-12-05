@@ -12,28 +12,36 @@ namespace ProjectZekClassic {
     public sealed class ClassicFixForm : Form {
         readonly TextBox folder=new TextBox(),status=new TextBox();
         readonly CheckBox models=new CheckBox(),spells=new CheckBox(),loading=new CheckBox(),login=new CheckBox(),music=new CheckBox(),backgrounds=new CheckBox();
-        readonly Button apply=new Button(),restore=new Button(),browse=new Button(),defender=new Button();
+        readonly Button apply=new Button(),restore=new Button(),browse=new Button();
         bool busy;
         public ClassicFixForm(string root) {
-            Text="Project Zek - Classic fixes";ClientSize=new Size(660,560);MinimumSize=new Size(676,599);StartPosition=FormStartPosition.CenterParent;AutoScaleMode=AutoScaleMode.Dpi;
-            Font=new Font("Segoe UI",10);Controls.Add(new Label {Text="Restore the classic look using files already on your computer.",Left=18,Top=16,Width=625,Height=28});
-            folder.SetBounds(18,56,518,29);folder.Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right;folder.Text=root??"";
-            browse.Text="Browse...";browse.SetBounds(546,54,96,31);browse.Anchor=AnchorStyles.Top|AnchorStyles.Right;
+            Text="Project Zek - Classic fixes";ClientSize=new Size(660,554);MinimumSize=new Size(676,593);StartPosition=FormStartPosition.CenterParent;AutoScaleMode=AutoScaleMode.Dpi;
+            Font=new Font("Segoe UI",10);Controls.Add(new Label {Text="Client folder",Left=18,Top=12,Width=625,Height=24});
+            folder.SetBounds(18,37,518,29);folder.Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right;folder.Text=root??"";
+            browse.Text="Browse...";browse.SetBounds(546,35,96,31);browse.Anchor=AnchorStyles.Top|AnchorStyles.Right;
             browse.Click+=(s,e)=>{using(var picker=new FolderBrowserDialog {Description="Choose the TAKPv22 folder containing eqgame.exe",SelectedPath=folder.Text})if(picker.ShowDialog(this)==DialogResult.OK)folder.Text=picker.SelectedPath;};
-            Configure(models,"Classic skeletons and wolves",100,true);
-            Configure(spells,"Classic spell effects",134,true);
-            Configure(loading,"Classic loading screen",168,true);
-            Configure(login,"Classic login screen",202,true);
-            Configure(backgrounds,"Classic character backgrounds",236,true);
-            Configure(music,"Classic music settings and zone definitions",270,false);
-            Controls.Add(new Label {Text="Classic wolves include the corrected animations and height. Install the separate music pack first; Classic music then applies its zone definitions and enables in-game and character-screen music.",Left=18,Top=310,Width=625,Height=60});
-            apply.Text="Apply selected fixes";apply.SetBounds(18,380,226,37);restore.Text="Restore latest fix";restore.SetBounds(256,380,186,37);defender.Text="Defender options...";defender.SetBounds(454,380,188,37);
-            status.SetBounds(18,434,624,108);status.Multiline=true;status.ReadOnly=true;status.ScrollBars=ScrollBars.Vertical;status.Anchor=AnchorStyles.Left|AnchorStyles.Right|AnchorStyles.Top|AnchorStyles.Bottom;
-            status.Text="Choose your client folder, close EverQuest, then press Apply. Backups are kept for Restore. The music pack is a separate optional download.";
-            Controls.AddRange(new Control[]{folder,browse,apply,restore,defender,status});
+            Configure(models,"Classic skeletons and wolves",18,81,true);
+            Configure(spells,"Classic spell effects",18,113,true);
+            Configure(loading,"Classic loading screen",18,145,true);
+            Configure(login,"Classic login screen",315,81,true);
+            Configure(backgrounds,"Classic character backgrounds",315,113,true);
+            Configure(music,"Classic music settings and zone definitions",315,145,false);
+            apply.Text="Apply selected fixes";apply.SetBounds(18,187,190,35);
+            restore.Text="Restore latest fix";restore.SetBounds(218,187,173,35);
+            var packs = new GroupBox { Text = "Optional downloads" };
+            packs.SetBounds(18, 240, 624, 191);
+            packs.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            AddDownload(packs, "downloadMusic", "Download music pack", 28,
+                "https://drive.proton.me/urls/TTH8YCG680#216dwTCU8xkC",
+                "Extract the pack. Copy music and LaunchSupport beside eqgame.exe. Select Classic music settings and zone definitions above, then click Apply selected fixes.");
+            AddDownload(packs, "downloadHd", "Download HD pack", 108,
+                "https://drive.google.com/file/d/0ByJldqMGux7CVUh6a2taTWlndmM/view?resourcekey=0-CzMD3Z47SRVJ6NNjLXql5w",
+                "Close EverQuest. Extract the HD pack outside your client folder. Run install.bat from the extracted pack and select the folder containing eqgame.exe.");
+            status.SetBounds(18,445,624,92);status.Multiline=true;status.ReadOnly=true;status.ScrollBars=ScrollBars.Vertical;status.Anchor=AnchorStyles.Left|AnchorStyles.Right|AnchorStyles.Top|AnchorStyles.Bottom;
+            status.AccessibleName="Classic fix results";
+            Controls.AddRange(new Control[]{folder,browse,apply,restore,packs,status});
             apply.Click+=async(s,e)=>{string chosen=folder.Text;bool m=models.Checked,sp=spells.Checked,ld=loading.Checked,lg=login.Checked,mu=music.Checked,bg=backgrounds.Checked;await Run(()=>ClassicFix.ApplyWithMusic(chosen,m,sp,ld,lg,false,mu,bg));};
             restore.Click+=async(s,e)=>{string chosen=folder.Text;await Run(()=>ClassicFix.Restore(chosen));};
-            defender.Click+=(s,e)=>{try{using(var dialog=new DefenderForm(ClassicFix.ClientRoot(folder.Text)))dialog.ShowDialog(this);}catch(Exception error){status.Text=error.Message;}};
             FormClosing+=(s,e)=>{if(busy)e.Cancel=true;};AllowDrop=true;
             DragEnter+=(s,e)=>{if(e.Data.GetDataPresent(DataFormats.FileDrop)&&!busy)e.Effect=DragDropEffects.Copy;};
             DragDrop+=(s,e)=>{var paths=(string[])e.Data.GetData(DataFormats.FileDrop);if(paths.Length==1)folder.Text=Directory.Exists(paths[0])?paths[0]:Path.GetDirectoryName(paths[0]);};
@@ -47,7 +55,21 @@ namespace ProjectZekClassic {
                 if(describe)status.Text=MusicDefinitionAssets.Describe(root);
             }catch(Exception error){music.Checked=false;if(describe)status.Text=error.Message;}
         }
-        void Configure(CheckBox box,string text,int top,bool selected){box.Text=text;box.SetBounds(22,top,610,30);box.Checked=selected;Controls.Add(box);}
+        void Configure(CheckBox box,string text,int left,int top,bool selected){
+            box.Text=text;box.SetBounds(left,top,left==18?285:330,30);box.Checked=selected;Controls.Add(box);
+        }
+        void AddDownload(GroupBox packs, string name, string title, int top, string url, string instructions) {
+            var button = new Button { Name = name, Text = title, Tag = url };
+            button.SetBounds(12, top, 174, 36);
+            var guide = new Label { Name = name + "Guide", Text = instructions };
+            guide.SetBounds(200, top, 412, 71);
+            guide.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            button.Click += (s, e) => {
+                try { Process.Start(new ProcessStartInfo((string)button.Tag) { UseShellExecute = true }); }
+                catch (Exception error) { status.Text = "Could not open the download. " + error.Message; }
+            };
+            packs.Controls.AddRange(new Control[] { button, guide });
+        }
         async Task Run(Func<string> action) {
             if(busy)return;busy=true;foreach(Control control in Controls)if(control!=status)control.Enabled=false;status.Text="Checking local files and preparing backups...";
             try {string result=await Task.Run(action);RefreshMusic(true);status.Text=result+Environment.NewLine+status.Text;}catch(Exception error){status.Text=error.Message;}
