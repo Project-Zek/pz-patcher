@@ -110,6 +110,7 @@
   <ItemGroup>
     <Compile Include="ClientVersion.cs" />
     <Compile Include="ClientLaunchCore.cs" />
+    <Compile Include="WineSupport.cs" />
     <Compile Include="ClientDisplayOptions.cs" />
     <Compile Include="DisplayModes.cs" />
     <Compile Include="ClassicFix\ClassicFixCore.cs" />

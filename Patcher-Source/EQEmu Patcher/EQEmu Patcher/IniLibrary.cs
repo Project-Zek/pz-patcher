@@ -22,6 +22,12 @@ namespace EQEmu_Patcher
         public string FrameLimit { get; set; }
         public string DisplayResolution { get; set; }
 
+        static string SettingsPath {
+            get {
+                if (WineSupport.Active) return Client.PathFor("eqemupatcher-linux.yml");
+                return Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), "eqemupatcher.yml");
+            }
+        }
 
         public static void Save()
         {
@@ -30,12 +36,12 @@ namespace EQEmu_Patcher
             string body = serializer.Serialize(instance);
 
             Console.WriteLine(body);
-            File.WriteAllText($"{System.IO.Path.GetDirectoryName(Application.ExecutablePath)}\\eqemupatcher.yml", body);
+            File.WriteAllText(SettingsPath, body);
         }
 
         public static void Load()
         {
-            string path = $"{System.IO.Path.GetDirectoryName(Application.ExecutablePath)}\\eqemupatcher.yml";
+            string path = SettingsPath;
             bool needsReset = false;
             try
             {
@@ -100,7 +106,11 @@ namespace EQEmu_Patcher
         {
             instance = new IniLibrary();
             instance.AutoPlay = "false";
-            instance.AutoPatch = "false";
+            instance.AutoPatch = WineSupport.Active ? "true" : "false";
+            if (WineSupport.Active) {
+                instance.GraphicsMode = "d3d11";
+                instance.FrameLimit = "60";
+            }
         }
     }
 }

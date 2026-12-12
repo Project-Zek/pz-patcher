@@ -92,7 +92,10 @@ namespace EQEmu_Patcher {
                     throw new IOException("This manifest uses the older Zeal/ layout. The server manifest must be updated for this client release before patching or playing.");
                 if(names.Any(x=>new[]{"gequip5.s3d","global6_chr.s3d","bmpwad8.s3d","eqfeart7.pak","spellsnew.edd","spellsnew.eff"}.Contains(x,StringComparer.OrdinalIgnoreCase)))
                     throw new IOException("This patcher creates classic models, screens and effects locally. Remove those client asset files from the published download manifest.");
-                foreach(string required in new[]{"Zeal.asi","eqgame.dll"})
+                var requiredNames = WineSupport.Active
+                    ? new[] { "Zeal.asi", "eqgame.dll", "eqw.dll", "D3D8.dll" }
+                    : new[] { "Zeal.asi", "eqgame.dll" };
+                foreach(string required in requiredNames)
                     if(!names.Contains(required,StringComparer.OrdinalIgnoreCase))
                         throw new IOException("The manifest does not contain the complete current client release: "+required);
                 return result;
