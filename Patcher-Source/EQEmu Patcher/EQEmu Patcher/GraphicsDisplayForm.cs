@@ -12,7 +12,9 @@ namespace EQEmu_Patcher
         readonly ComboBox resolutionChoice = new ComboBox(), frameChoice = new ComboBox();
         readonly Button applyQuality = new Button();
         readonly Label hint = new Label();
-        readonly string[] rendererModes = { "d3d11", "d3d12", "d3d12-quality", "keep" };
+        readonly string[] rendererModes = WineSupport.Active
+            ? new[] { "d3d11", WineSupport.OpenGL, "keep" }
+            : new[] { "d3d11", "d3d12", "d3d12-quality", "keep" };
         readonly string[] frameModes = { "keep", "60", "120", "144", "240", "300", "0" };
         bool loading;
         string displayDevice;
@@ -34,7 +36,9 @@ namespace EQEmu_Patcher
             qualityChoice.Items.Add("Use existing renderer settings");
             qualityChoice.Items.AddRange(GraphicsPreset.Choices);
             AddChoice("Renderer", "graphicsChoice", graphicsChoice, 62);
-            graphicsChoice.Items.AddRange(new[] { "Standard (DirectX 11)", "DirectX 12", "DirectX 12 Quality", "Keep current renderer" });
+            graphicsChoice.Items.AddRange(WineSupport.Active
+                ? new[] { "DirectX 11 (DXVK via Lutris)", "WineD3D (OpenGL fallback)", "Keep current renderer" }
+                : new[] { "Standard (DirectX 11)", "DirectX 12", "DirectX 12 Quality", "Keep current renderer" });
             AddChoice("Resolution", "resolutionChoice", resolutionChoice, 104);
             AddChoice("Frame limit", "frameChoice", frameChoice, 146);
             frameChoice.Items.AddRange(new[] { "Keep current limit", "60 FPS", "120 FPS", "144 FPS", "240 FPS", "300 FPS", "Unlimited" });
@@ -46,7 +50,7 @@ namespace EQEmu_Patcher
             applyQuality.SetBounds(18, 274, 140, 34);
             applyQuality.Enabled = false;
             applyQuality.Click += (s, e) => Run(() => {
-                Client.ApplyGraphicsPreset(rendererModes[graphicsChoice.SelectedIndex], Preset);
+                Client.ApplyGraphicsPreset(WineSupport.WrapperMode(rendererModes[graphicsChoice.SelectedIndex]), Preset);
                 hint.Text = Preset.Name + " preset saved. Start EverQuest to see the changes.";
             });
             var reset = new Button { Name = "displayRepair", Text = "Reset display" };

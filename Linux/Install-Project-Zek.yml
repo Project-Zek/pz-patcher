@@ -1,0 +1,36 @@
+name: Project Zek
+game_slug: project-zek
+slug: project-zek-linux-beta
+version: Linux beta
+runner: wine
+script:
+  files:
+    - takp: "N/A:Choose your original TAKPv22 Windows client ZIP"
+  game:
+    prefix: $GAMEDIR/prefix
+    arch: win64
+    exe: $GAMEDIR/prefix/drive_c/ProjectZek/Project-Zek-Patcher.exe
+    working_dir: $GAMEDIR/prefix/drive_c/ProjectZek
+  wine:
+    dxvk: true
+    overrides:
+      d3d8: "n"
+  installer:
+    - task:
+        name: create_prefix
+        description: Create a separate Wine environment for Project Zek
+        prefix: $GAMEDIR/prefix
+        arch: win64
+        install_mono: true
+        install_gecko: false
+    - task:
+        name: winetricks
+        description: Install the Visual C++ runtime for the game
+        prefix: $GAMEDIR/prefix
+        app: vcrun2022
+    - extract:
+        file: takp
+        dst: $GAMEDIR/prefix/drive_c/ProjectZek
+    - merge:
+        src: $SCRIPTDIR/Patcher
+        dst: $GAMEDIR/prefix/drive_c/ProjectZek

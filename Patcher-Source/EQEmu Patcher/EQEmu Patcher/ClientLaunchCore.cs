@@ -94,7 +94,8 @@ internal static partial class Client
         Backup(PathFor("eqclient.ini"));
         if (preset == null) Backup(PathFor("zeal.ini"));
         SetIni("eqclient.ini","Defaults","Sound","TRUE",false);
-        SetIni("eqclient.ini","EqwGeneral","FullScreenMode","FALSE",!repair);
+        bool wineWindowed = WineSupport.Active && renderer == "d3d11";
+        SetIni("eqclient.ini","EqwGeneral","FullScreenMode","FALSE",!repair && !wineWindowed);
         SetIni("eqclient.ini","EqwOffsets","LoginX","0",!repair);
         SetIni("eqclient.ini","EqwOffsets","LoginY","0",!repair);
         SetIni("eqclient.ini","VideoMode","BitsPerPixel","32",false);
@@ -130,10 +131,17 @@ internal static partial class Client
     }
     internal static void Launch(string renderer,int? fps=null,int? width=null,int? height=null,string displayDevice=null,GraphicsPreset preset=null) {
         ValidateDisplay(width,height,displayDevice);
-        PrepareForLaunch(renderer,false,preset);
+        PrepareForLaunch(WineSupport.WrapperMode(renderer),false,preset);
         if(fps.HasValue) SelectFps(fps.Value);
         ApplyResolution(width,height);
-        if(!HasRuntime()) throw new IOException("Open Client fixes and install the Microsoft runtime (x86), then press Play again.");
+        if(!HasRuntime()) throw new IOException(WineSupport.Active ? WineSupport.RuntimeHelp :
+            "Open Client fixes and install the Microsoft runtime (x86), then press Play again.");
+        if (WineSupport.Active) {
+            using (var game = Process.Start(WineSupport.GameStartInfo(renderer == WineSupport.OpenGL))) {
+                if (game == null) throw new IOException("Wine could not start eqgame.exe.");
+            }
+            return;
+        }
         var start=new StartupInfo(); start.cb=Marshal.SizeOf(start); start.flags=1; start.show=1;
         ProcessInfo info;
         // Explicit application path; short command line avoids the legacy client's path/argument parser.

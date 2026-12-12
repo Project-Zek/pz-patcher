@@ -68,7 +68,7 @@ namespace EQEmu_Patcher
             var lower=name.Replace('\\','/').ToLowerInvariant();
             var executable=System.Reflection.Assembly.GetEntryAssembly();
             if(executable!=null && lower==Path.GetFileName(executable.Location).ToLowerInvariant()) throw new IOException("Update the patcher separately from client data.");
-            if(new[]{"eqclient.ini","zeal.ini","eqemupatcher.yml","launchsupport/patch-incomplete.txt","gequip5.s3d","global6_chr.s3d","bmpwad8.s3d","eqfeart7.pak","spellsnew.edd","spellsnew.eff"}.Contains(lower) || lower.StartsWith("classicfix/") || lower=="classicfix" ||
+            if(new[]{"eqclient.ini","zeal.ini","eqemupatcher.yml","eqemupatcher-linux.yml","launchsupport/patch-incomplete.txt","gequip5.s3d","global6_chr.s3d","bmpwad8.s3d","eqfeart7.pak","spellsnew.edd","spellsnew.eff"}.Contains(lower) || lower.StartsWith("classicfix/") || lower=="classicfix" ||
                 lower.StartsWith("launchsupport/backups/") || lower.StartsWith("launchsupport/logs/") || lower.StartsWith("launchsupport/patch-transactions/"))
                 throw new IOException("Manifest attempts to replace player settings or patcher state: "+name);
         }
