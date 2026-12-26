@@ -1,0 +1,35 @@
+Project Zek for Linux | Beta
+
+You need Lutris with its Wine runner, a Vulkan-capable graphics driver for
+DXVK, and your original TAKPv22 Windows client ZIP. Keep that ZIP compressed.
+
+1. Extract the Project Zek Linux download. Keep the Patcher folder beside
+   Install-Project-Zek.yml.
+2. In Lutris, click + and choose "Install from a local install script".
+   Open Install-Project-Zek.yml. Pick a new, empty installation folder.
+3. Select your TAKPv22 ZIP when prompted. Accept the Wine Mono installation
+   if prompted. Wait for the Visual C++ setup and extraction to finish.
+4. Start Project Zek in Lutris. The patcher gets the same game files as
+   Windows. When the update finishes, press Play. Use your Project Zek login.
+   If the update needs a retry, press Patch.
+
+Use the Project Zek entry in Lutris for future updates and play.
+
+Already have a working Linux TAKPv22 folder?
+Make a separate Linux copy. Put both files from Patcher beside eqgame.exe.
+In Lutris select Project-Zek-Patcher.exe as the executable, its folder as
+the working directory, and your existing Wine prefix. Enable DXVK, set the
+d3d8 DLL override to native (n), and install vcrun2022 in that prefix.
+
+Troubleshooting
+
+* Patcher fails to open: check Wine Mono in this game's prefix. If necessary
+  use Lutris Winetricks to install dotnet48 in a fresh prefix with vcrun2022.
+* Missing eqgame.exe: the base ZIP must contain the game at its root or in
+  one enclosing folder. The patcher does not include the base game.
+* Black screen: choose Graphics & display, WineD3D (OpenGL fallback), Low,
+  then Play. If needed, disable DXVK in Lutris under Runner options.
+* Missing runtime: use Winetricks for this game to install vcrun2022.
+* No Zeal: open Client fixes, use Repair game sound, then Patch and Play.
+* For support, use Client fixes > Show file hashes. In game, /zeal version
+  identifies the build and /enhanced status shows graphics settings.

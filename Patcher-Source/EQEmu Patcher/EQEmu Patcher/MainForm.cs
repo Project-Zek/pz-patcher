@@ -67,6 +67,7 @@ namespace EQEmu_Patcher
         private async Task InitializeAsync()
         {
             isLoading = true;
+            if (WineSupport.Active) WineSupport.CheckClientFolder();
             try { this.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             version = Assembly.GetEntryAssembly().GetName().Version.ToString();
             Console.WriteLine($"Initializing {version}");
@@ -138,14 +139,14 @@ namespace EQEmu_Patcher
 
             // Proceed regardless of client detection; direct YAML mode does not need version gating
 
-            this.Text = "Project-Zek-Patcher";
+            this.Text = WineSupport.Active ? "Project Zek - Linux beta" : "Project-Zek-Patcher";
             progressBar.Minimum = 0;
             progressBar.Maximum = 10000;
             progressBar.Value = 0;
             StatusLibrary.SubscribeProgress(new StatusLibrary.ProgressHandler((int value) => {
                 Invoke((MethodInvoker)delegate {
                     progressBar.Value = value;
-                    if (Environment.OSVersion.Version.Major < 6) {
+                    if (WineSupport.Active || Environment.OSVersion.Version.Major < 6) {
                         return;
                     }
                     var taskbar = TaskbarManager.Instance;
@@ -248,6 +249,17 @@ namespace EQEmu_Patcher
                 if (isAutoPlay) launchWhenReady = true;
             }
             isLoading = false;
+            // Wine's first run is driven by the completed manifest check. The
+            // Shown event can arrive before the first network request finishes.
+            if (WineSupport.Active && isAutoPatch &&
+                (String.IsNullOrEmpty(IniLibrary.instance.LastPatchedVersion) ||
+                 filelist.version != IniLibrary.instance.LastPatchedVersion)) {
+                pendingPatchTimer.Enabled = false;
+                isPendingPatch = false;
+                cts.Dispose();
+                StartPatch();
+                return;
+            }
             if (launchWhenReady) PlayGame();
             // Always use the bundled project logo as splash image
             splashLogo.Image = Properties.Resources.project_zek_logo;
@@ -456,7 +468,9 @@ namespace EQEmu_Patcher
             if (isLoading) return;
             isAutoPlay = chkAutoPlay.Checked;
             IniLibrary.instance.AutoPlay = (isAutoPlay) ? "true" : "false";
-            if (isAutoPlay) StatusLibrary.Log("To disable autoplay: edit eqemupatcher.yml or wait until next patch.");
+            if (isAutoPlay) StatusLibrary.Log(WineSupport.Active
+                ? "To disable autoplay, edit eqemupatcher-linux.yml or wait until the next patch."
+                : "To disable autoplay: edit eqemupatcher.yml or wait until next patch.");
 
             IniLibrary.Save();
         }
@@ -471,6 +485,7 @@ namespace EQEmu_Patcher
 
         private void MainForm_Shown(object sender, EventArgs e)
         {
+            if (WineSupport.Active) return;
             if (isAutoPatch)
             {
                 if (!isLoading)

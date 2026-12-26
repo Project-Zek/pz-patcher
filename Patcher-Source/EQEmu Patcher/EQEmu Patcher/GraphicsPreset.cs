@@ -104,6 +104,11 @@ internal static partial class Client
                 string defaults = Path.Combine(stage, "renderer.ini");
                 File.WriteAllBytes(defaults, template);
                 CopyRendererValue(defaults, wrapper.Staged, "General", "OutputAPI");
+                if (WineSupport.Active && renderer == "d3d11") {
+                    CopyRendererValue(defaults, wrapper.Staged, "General", "FullScreenMode");
+                    CopyRendererValue(defaults, wrapper.Staged, "General", "CaptureMouse");
+                    CopyRendererValue(defaults, wrapper.Staged, "General", "CenterAppWindow");
+                }
                 CopyRendererValue(defaults, wrapper.Staged, "GeneralExt", "PresentationModel");
                 CopyRendererValue(defaults, wrapper.Staged, "DirectXExt", "Default3DRenderFormat");
                 CopyRendererValue(defaults, wrapper.Staged, "DirectXExt", "DitheringEffect");

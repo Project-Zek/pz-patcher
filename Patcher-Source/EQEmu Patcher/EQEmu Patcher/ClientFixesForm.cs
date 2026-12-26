@@ -31,13 +31,23 @@ namespace EQEmu_Patcher
                     ? "Game sound enabled. Your previous eqclient.ini is in LaunchSupport\\backups."
                     : "Game sound is already enabled.";
             });
-            AddAction("runtimeInstall", "Install Microsoft runtime", 182, "Open Microsoft's download for the x86 Visual C++ runtime.", () => {
-                Client.Runtime();
-                status.Text = "Run the downloaded Microsoft installer, then choose Check client setup.";
-            });
-            AddAction("defenderOptions", "Defender options...", 234, "Review optional Microsoft Defender settings for this client folder.", () => {
-                using (var dialog = new DefenderForm(ClassicFix.ClientRoot(Client.Root))) dialog.ShowDialog(this);
-            });
+            if (WineSupport.Active) {
+                AddAction("wineHelp", "Linux help", 182, "Troubleshoot missing libraries or a black screen in Lutris.", () => {
+                    status.Text = WineSupport.RuntimeHelp + Environment.NewLine +
+                        "Black screen? Choose WineD3D and Low in Graphics & display. If needed, turn off DXVK in Lutris runner options.";
+                });
+                AddAction("wineDetails", "Show file hashes", 234, "Compare the four client files with the Windows release.", () => {
+                    status.Text = WineSupport.ClientDetails();
+                });
+            } else {
+                AddAction("runtimeInstall", "Install Microsoft runtime", 182, "Open Microsoft's download for the x86 Visual C++ runtime.", () => {
+                    Client.Runtime();
+                    status.Text = "Run the downloaded Microsoft installer, then choose Check client setup.";
+                });
+                AddAction("defenderOptions", "Defender options...", 234, "Review optional Microsoft Defender settings for this client folder.", () => {
+                    using (var dialog = new DefenderForm(ClassicFix.ClientRoot(Client.Root))) dialog.ShowDialog(this);
+                });
+            }
             status.Name = "clientStatus";
             status.AccessibleName = "Client setup results";
             status.SetBounds(18, 292, 516, 91);
@@ -68,6 +78,11 @@ namespace EQEmu_Patcher
                 string marker = new PatchTransaction(Client.Root).Marker;
                 files = File.Exists(marker) ? "A patch was interrupted. Restore its transaction backup before patching or playing." : "Required client files are present.";
             } catch (Exception error) { files = error.Message; }
+            if (WineSupport.Active) {
+                status.Text = files + Environment.NewLine +
+                    (Client.HasRuntime() ? "Wine detected. The x86 runtime files are present." : WineSupport.RuntimeHelp);
+                return;
+            }
             status.Text = files + Environment.NewLine +
                 (Client.HasRuntime() ? "Microsoft x86 runtime files are present." : "The Microsoft x86 runtime is missing. Choose Install Microsoft runtime.");
         }
