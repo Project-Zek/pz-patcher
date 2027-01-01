@@ -1,16 +1,16 @@
-version: "PZ-20270101-Client-1.0.23"
-downloadprefix: https://raw.githubusercontent.com/Project-Zek/pz-patcher/main/client/1.0.23/
+version: "PZ-20270101-Client-1.0.24"
+downloadprefix: https://raw.githubusercontent.com/Project-Zek/pz-patcher/main/client/1.0.24/
 downloads:
 - name: "D3D8.dll"
   md5: e215a1eef240ba696331f38841234580
   date: "20270101"
   size: 414208
 - name: "DINPUT8.dll"
-  md5: 8eb105a3dcd7ff8b72b769684d5ba4e2
+  md5: 63e63c430ef96ec60bdfb4d55c39af27
   date: "20270101"
   size: 20992
 - name: "eqgame.dll"
-  md5: 4309bf812bbfa5480536d360ef001527
+  md5: ebbfecf5f4b1cb892ef5876931c76612
   date: "20270101"
   size: 220672
 - name: "eqhost.txt"
@@ -26,7 +26,7 @@ downloads:
   date: "20270101"
   size: 263121
 - name: "eqw.dll"
-  md5: 0684796046424c9f2517796b23b19914
+  md5: 48b38b5b42a6d4677dd72d9ea212982f
   date: "20270101"
   size: 75776
 - name: "spells_en.txt"
@@ -1586,8 +1586,8 @@ downloads:
   date: "20270101"
   size: 262188
 - name: "Zeal.asi"
-  md5: 95aa95d360ef67a49dadfeb696ba1dd5
+  md5: 5ecaf02d2c244080c7493d13f3289c52
   date: "20270101"
-  size: 8975872
+  size: 8977920
 deletes:
 - name: "uifiles/pz_ui/EQUI_AAWindow.xml"

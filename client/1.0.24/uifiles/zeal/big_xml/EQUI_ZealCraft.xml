@@ -1,0 +1,660 @@
+<?xml version="1.0" encoding="us-ascii"?>
+<XML ID="EQInterfaceDefinitionLanguage">
+  <Schema xmlns="EverQuestData" xmlns:dt="EverQuestDataTypes" />
+  <Button item="ZC_Open">
+    <ScreenID>ZC_Open</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>2</X><Y>2</Y></Location>
+    <Size><CX>200</CX><CY>46</CY></Size>
+    <Text>Recipes</Text>
+    <TextColor><R>255</R><G>212</G><B>125</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Screen item="ZealCraftLauncher">
+    <RelativePosition>false</RelativePosition>
+    <Location><X>36</X><Y>32</Y></Location>
+    <Size><CX>212</CX><CY>56</CY></Size>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>true</Style_Transparent>
+    <DrawTemplate>WDT_Def</DrawTemplate>
+    <Style_Titlebar>false</Style_Titlebar><Style_Closebox>false</Style_Closebox>
+    <Style_Minimizebox>false</Style_Minimizebox><Style_Border>false</Style_Border>
+    <Style_Sizable>false</Style_Sizable>
+    <Pieces>ZC_Open</Pieces>
+  </Screen>
+  <Button item="ZC_Search">
+    <ScreenID>ZC_Search</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>10</Y></Location>
+    <Size><CX>376</CX><CY>46</CY></Size>
+    <Text>Search recipes or parts</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Button item="ZC_Clear">
+    <ScreenID>ZC_Clear</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>398</X><Y>10</Y></Location>
+    <Size><CX>104</CX><CY>46</CY></Size>
+    <Text>Clear</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Button item="ZC_Ready">
+    <ScreenID>ZC_Ready</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>526</X><Y>10</Y></Location>
+    <Size><CX>148</CX><CY>46</CY></Size>
+    <Text>Ready</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Button item="ZC_All">
+    <ScreenID>ZC_All</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>680</X><Y>10</Y></Location>
+    <Size><CX>108</CX><CY>46</CY></Size>
+    <Text>All</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Button item="ZC_Refresh">
+    <ScreenID>ZC_Refresh</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>794</X><Y>10</Y></Location>
+    <Size><CX>170</CX><CY>46</CY></Size>
+    <Text>Refresh</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Button item="ZC_Prev">
+    <ScreenID>ZC_Prev</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>66</Y></Location>
+    <Size><CX>70</CX><CY>40</CY></Size>
+    <Text>&lt;</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Label item="ZC_Page">
+    <ScreenID>ZC_Page</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>90</X><Y>68</Y></Location>
+    <Size><CX>296</CX><CY>38</CY></Size>
+    <Text>Recipes</Text>
+    <TextColor><R>255</R><G>212</G><B>125</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Button item="ZC_Next">
+    <ScreenID>ZC_Next</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>390</X><Y>66</Y></Location>
+    <Size><CX>70</CX><CY>40</CY></Size>
+    <Text>&gt;</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Label item="ZC_Materials">
+    <ScreenID>ZC_Materials</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>68</Y></Location>
+    <Size><CX>292</CX><CY>38</CY></Size>
+    <Text>Ingredients</Text>
+    <TextColor><R>255</R><G>212</G><B>125</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Required">
+    <ScreenID>ZC_Required</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>786</X><Y>68</Y></Location>
+    <Size><CX>178</CX><CY>38</CY></Size>
+    <Text>Have / Need</Text>
+    <TextColor><R>255</R><G>212</G><B>125</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Button item="ZC_Recipe0">
+    <ScreenID>ZC_Recipe0</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>114</Y></Location>
+    <Size><CX>444</CX><CY>42</CY></Size>
+    <Text>Recipe</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Label item="ZC_Detail0">
+    <ScreenID>ZC_Detail0</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>20</X><Y>156</Y></Location>
+    <Size><CX>436</CX><CY>34</CY></Size>
+    <Text>Trivial</Text>
+    <TextColor><R>190</R><G>201</G><B>218</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Button item="ZC_Recipe1">
+    <ScreenID>ZC_Recipe1</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>192</Y></Location>
+    <Size><CX>444</CX><CY>42</CY></Size>
+    <Text>Recipe</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Label item="ZC_Detail1">
+    <ScreenID>ZC_Detail1</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>20</X><Y>234</Y></Location>
+    <Size><CX>436</CX><CY>34</CY></Size>
+    <Text>Trivial</Text>
+    <TextColor><R>190</R><G>201</G><B>218</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Button item="ZC_Recipe2">
+    <ScreenID>ZC_Recipe2</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>270</Y></Location>
+    <Size><CX>444</CX><CY>42</CY></Size>
+    <Text>Recipe</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Label item="ZC_Detail2">
+    <ScreenID>ZC_Detail2</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>20</X><Y>312</Y></Location>
+    <Size><CX>436</CX><CY>34</CY></Size>
+    <Text>Trivial</Text>
+    <TextColor><R>190</R><G>201</G><B>218</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Button item="ZC_Recipe3">
+    <ScreenID>ZC_Recipe3</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>348</Y></Location>
+    <Size><CX>444</CX><CY>42</CY></Size>
+    <Text>Recipe</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Label item="ZC_Detail3">
+    <ScreenID>ZC_Detail3</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>20</X><Y>390</Y></Location>
+    <Size><CX>436</CX><CY>34</CY></Size>
+    <Text>Trivial</Text>
+    <TextColor><R>190</R><G>201</G><B>218</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Button item="ZC_Recipe4">
+    <ScreenID>ZC_Recipe4</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>426</Y></Location>
+    <Size><CX>444</CX><CY>42</CY></Size>
+    <Text>Recipe</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Label item="ZC_Detail4">
+    <ScreenID>ZC_Detail4</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>20</X><Y>468</Y></Location>
+    <Size><CX>436</CX><CY>34</CY></Size>
+    <Text>Trivial</Text>
+    <TextColor><R>190</R><G>201</G><B>218</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part0">
+    <ScreenID>ZC_Part0</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>116</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count0">
+    <ScreenID>ZC_Count0</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>116</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part1">
+    <ScreenID>ZC_Part1</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>154</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count1">
+    <ScreenID>ZC_Count1</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>154</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part2">
+    <ScreenID>ZC_Part2</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>192</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count2">
+    <ScreenID>ZC_Count2</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>192</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part3">
+    <ScreenID>ZC_Part3</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>230</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count3">
+    <ScreenID>ZC_Count3</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>230</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part4">
+    <ScreenID>ZC_Part4</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>268</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count4">
+    <ScreenID>ZC_Count4</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>268</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part5">
+    <ScreenID>ZC_Part5</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>306</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count5">
+    <ScreenID>ZC_Count5</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>306</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part6">
+    <ScreenID>ZC_Part6</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>344</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count6">
+    <ScreenID>ZC_Count6</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>344</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part7">
+    <ScreenID>ZC_Part7</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>382</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count7">
+    <ScreenID>ZC_Count7</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>382</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part8">
+    <ScreenID>ZC_Part8</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>420</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count8">
+    <ScreenID>ZC_Count8</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>420</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Part9">
+    <ScreenID>ZC_Part9</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>492</X><Y>458</Y></Location>
+    <Size><CX>326</CX><CY>38</CY></Size>
+    <Text>Ingredient</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap>
+  </Label>
+  <Label item="ZC_Count9">
+    <ScreenID>ZC_Count9</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>820</X><Y>458</Y></Location>
+    <Size><CX>144</CX><CY>38</CY></Size>
+    <Text>0 / 0</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Label item="ZC_Selection">
+    <ScreenID>ZC_Selection</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>508</Y></Location>
+    <Size><CX>948</CX><CY>38</CY></Size>
+    <Text>Select a recipe</Text>
+    <TextColor><R>255</R><G>212</G><B>125</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Button item="ZC_Minus">
+    <ScreenID>ZC_Minus</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>554</Y></Location>
+    <Size><CX>56</CX><CY>50</CY></Size>
+    <Text>-</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Label item="ZC_Amount">
+    <ScreenID>ZC_Amount</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>76</X><Y>560</Y></Location>
+    <Size><CX>68</CX><CY>42</CY></Size>
+    <Text>1</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Button item="ZC_Plus">
+    <ScreenID>ZC_Plus</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>148</X><Y>554</Y></Location>
+    <Size><CX>56</CX><CY>50</CY></Size>
+    <Text>+</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Button item="ZC_Combine">
+    <ScreenID>ZC_Combine</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>224</X><Y>554</Y></Location>
+    <Size><CX>220</CX><CY>50</CY></Size>
+    <Text>Combine</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Button item="ZC_CombineAll">
+    <ScreenID>ZC_CombineAll</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>452</X><Y>554</Y></Location>
+    <Size><CX>316</CX><CY>50</CY></Size>
+    <Text>Combine All</Text>
+    <TextColor><R>152</R><G>218</G><B>207</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Button item="ZC_Stop">
+    <ScreenID>ZC_Stop</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>788</X><Y>554</Y></Location>
+    <Size><CX>176</CX><CY>50</CY></Size>
+    <Text>Stop</Text>
+    <TextColor><R>255</R><G>166</G><B>139</B></TextColor>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent><Style_Checkbox>false</Style_Checkbox>
+    <ButtonDrawTemplate>
+      <Normal>A_BtnNormal</Normal><Pressed>A_BtnPressed</Pressed>
+      <Flyby>A_BtnFlyby</Flyby><Disabled>A_BtnDisabled</Disabled>
+      <PressedFlyby>A_BtnPressedFlyby</PressedFlyby>
+    </ButtonDrawTemplate>
+    <AutoStretch>false</AutoStretch>
+  </Button>
+  <Label item="ZC_Status">
+    <ScreenID>ZC_Status</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>614</Y></Location>
+    <Size><CX>948</CX><CY>38</CY></Size>
+    <Text>Keep the kit open while crafting.</Text>
+    <TextColor><R>246</R><G>245</G><B>239</B></TextColor>
+    <NoWrap>true</NoWrap><AlignCenter>true</AlignCenter>
+  </Label>
+  <Gauge item="ZC_Gauge">
+    <ScreenID>ZC_Gauge</ScreenID>
+    <RelativePosition>true</RelativePosition>
+    <Location><X>16</X><Y>656</Y></Location>
+    <Size><CX>948</CX><CY>18</CY></Size>
+    <GaugeOffsetY>0</GaugeOffsetY>
+    <Style_Transparent>false</Style_Transparent>
+    <FillTint><R>65</R><G>201</G><B>177</B></FillTint>
+    <LinesFillTint><R>0</R><G>0</G><B>0</B></LinesFillTint>
+    <DrawLinesFill>false</DrawLinesFill>
+    <EQType>36</EQType>
+    <GaugeDrawTemplate>
+      <Background>A_GaugeBackground</Background><Fill>A_GaugeFill</Fill>
+      <Lines>A_GaugeLines</Lines><LinesFill>A_GaugeLinesFill</LinesFill>
+      <EndCapLeft>A_GaugeEndCapLeft</EndCapLeft><EndCapRight>A_GaugeEndCapRight</EndCapRight>
+    </GaugeDrawTemplate>
+  </Gauge>
+  <Screen item="ZealCraftWnd">
+    <RelativePosition>false</RelativePosition>
+    <Location><X>36</X><Y>32</Y></Location>
+    <Size><CX>1004</CX><CY>750</CY></Size>
+    <Style_VScroll>false</Style_VScroll><Style_HScroll>false</Style_HScroll>
+    <Style_Transparent>false</Style_Transparent>
+    <DrawTemplate>WDT_Def</DrawTemplate>
+    <Style_Titlebar>true</Style_Titlebar><Style_Closebox>true</Style_Closebox>
+    <Style_Minimizebox>false</Style_Minimizebox><Style_Border>true</Style_Border>
+    <Style_Sizable>false</Style_Sizable>
+    <Pieces>ZC_Search</Pieces>
+    <Pieces>ZC_Clear</Pieces>
+    <Pieces>ZC_Ready</Pieces>
+    <Pieces>ZC_All</Pieces>
+    <Pieces>ZC_Refresh</Pieces>
+    <Pieces>ZC_Prev</Pieces>
+    <Pieces>ZC_Page</Pieces>
+    <Pieces>ZC_Next</Pieces>
+    <Pieces>ZC_Materials</Pieces>
+    <Pieces>ZC_Required</Pieces>
+    <Pieces>ZC_Recipe0</Pieces>
+    <Pieces>ZC_Detail0</Pieces>
+    <Pieces>ZC_Recipe1</Pieces>
+    <Pieces>ZC_Detail1</Pieces>
+    <Pieces>ZC_Recipe2</Pieces>
+    <Pieces>ZC_Detail2</Pieces>
+    <Pieces>ZC_Recipe3</Pieces>
+    <Pieces>ZC_Detail3</Pieces>
+    <Pieces>ZC_Recipe4</Pieces>
+    <Pieces>ZC_Detail4</Pieces>
+    <Pieces>ZC_Part0</Pieces>
+    <Pieces>ZC_Count0</Pieces>
+    <Pieces>ZC_Part1</Pieces>
+    <Pieces>ZC_Count1</Pieces>
+    <Pieces>ZC_Part2</Pieces>
+    <Pieces>ZC_Count2</Pieces>
+    <Pieces>ZC_Part3</Pieces>
+    <Pieces>ZC_Count3</Pieces>
+    <Pieces>ZC_Part4</Pieces>
+    <Pieces>ZC_Count4</Pieces>
+    <Pieces>ZC_Part5</Pieces>
+    <Pieces>ZC_Count5</Pieces>
+    <Pieces>ZC_Part6</Pieces>
+    <Pieces>ZC_Count6</Pieces>
+    <Pieces>ZC_Part7</Pieces>
+    <Pieces>ZC_Count7</Pieces>
+    <Pieces>ZC_Part8</Pieces>
+    <Pieces>ZC_Count8</Pieces>
+    <Pieces>ZC_Part9</Pieces>
+    <Pieces>ZC_Count9</Pieces>
+    <Pieces>ZC_Selection</Pieces>
+    <Pieces>ZC_Minus</Pieces>
+    <Pieces>ZC_Amount</Pieces>
+    <Pieces>ZC_Plus</Pieces>
+    <Pieces>ZC_Combine</Pieces>
+    <Pieces>ZC_CombineAll</Pieces>
+    <Pieces>ZC_Stop</Pieces>
+    <Pieces>ZC_Status</Pieces>
+    <Pieces>ZC_Gauge</Pieces>
+  </Screen>
+</XML>
