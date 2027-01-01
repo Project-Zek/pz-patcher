@@ -38,7 +38,7 @@ def build(root, snapshot, version):
             continue
         if path.suffix.lower() in {".mp3", ".wav", ".xmi", ".mid", ".midi", ".emt"}:
             raise ValueError("Music stays in the separate music pack: " + name)
-        if lower not in {"zeal.asi", "eqgame.dll", "eqw.dll", "d3d8.dll", "spells_en.txt", "eqstr_en.txt", "eqhost.txt", "eqnews.txt", "uifiles/default/equi_aawindow.xml"} and not lower.startswith(("uifiles/zeal/", "uifiles/pz_ui/")):
+        if lower not in {"zeal.asi", "eqgame.dll", "eqw.dll", "d3d8.dll", "dinput8.dll", "spells_en.txt", "eqstr_en.txt", "eqhost.txt", "eqnews.txt", "uifiles/default/equi_aawindow.xml"} and not lower.startswith(("uifiles/zeal/", "uifiles/pz_ui/")):
             raise ValueError("Unapproved release path (music/settings/base archives stay separate): " + name)
         if lower in names or any(part in {".", ".."} or part.endswith((".", " ")) for part in name.split("/")):
             raise ValueError("Duplicate or unsafe release path: " + name)
@@ -52,9 +52,17 @@ def build(root, snapshot, version):
     required = {"zeal.asi", "eqgame.dll", "eqw.dll", "d3d8.dll"}
     if not required <= names:
         raise ValueError("Release is missing runtime files: " + str(sorted(required - names)))
-    zeal_hash = hashlib.sha256((payload / "Zeal.asi").read_bytes()).hexdigest()
-    if zeal_hash.encode("ascii") not in (payload / "eqgame.dll").read_bytes():
-        raise ValueError("eqgame.dll must be rebuilt with this Zeal.asi SHA-256 before publishing the pair.")
+    eqgame = (payload / "eqgame.dll").read_bytes()
+    dependencies = ["Zeal.asi"]
+    # Older clients omit the helper. The matched runtime names it as a Windows wide string.
+    if "dinput8.dll" in names or "dinput8.dll".encode("utf-16le") in eqgame.lower():
+        if "dinput8.dll" not in names:
+            raise ValueError("This eqgame.dll requires the matching DINPUT8.dll.")
+        dependencies.append("DINPUT8.dll")
+    for dependency in dependencies:
+        digest = hashlib.sha256((payload / dependency).read_bytes()).hexdigest()
+        if digest.encode("ascii") not in eqgame:
+            raise ValueError(f"eqgame.dll does not match the SHA-256 of {dependency}.")
     prefix = "https://raw.githubusercontent.com/Project-Zek/pz-patcher/main/client/" + quote(snapshot, safe="") + "/"
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
     manifest = "version: " + json.dumps(version) + "\ndownloadprefix: " + prefix + "\ndownloads:\n"
